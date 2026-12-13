@@ -1,0 +1,70 @@
+name: Build and release
+
+# Every push to main that changes the plugin builds it, gives it the next version
+# number, publishes a release, and updates repo.json so the in-game installer sees it.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'repo.json'
+      - 'licenses/**'
+      - '.gitignore'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-2022
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Download Dalamud
+        run: |
+          Invoke-WebRequest -Uri https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile "$env:RUNNER_TEMP\dalamud.zip"
+          Expand-Archive -Force "$env:RUNNER_TEMP\dalamud.zip" "$env:AppData\XIVLauncher\addon\Hooks\dev"
+
+      # Major and minor come from <Version> in the project file; the third number is the run count.
+      - name: Work out the version
+        id: version
+        run: |
+          [xml]$project = Get-Content KulasReChords.csproj
+          $base = [version](@($project.Project.PropertyGroup.Version) | Where-Object { $_ } | Select-Object -First 1)
+          $version = "$($base.Major).$($base.Minor).$env:GITHUB_RUN_NUMBER.0"
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Version $version"
+
+      - name: Build
+        run: dotnet build --configuration Release -p:Version=${{ steps.version.outputs.version }}
+
+      - name: Package
+        run: python .github/scripts/package.py
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ steps.version.outputs.version }}" bin/dist/latest.zip --title "${{ steps.version.outputs.version }}" --notes-file bin/dist/notes.md --target "$env:GITHUB_SHA"
+
+      - name: Update repo.json and the changelog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo.json CHANGELOG.md
+          git commit -m "Release ${{ steps.version.outputs.version }}"
+          git pull --rebase origin main
+          git push origin HEAD:main

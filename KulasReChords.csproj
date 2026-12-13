@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.2.0.0</Version>
+    <AssemblyName>KulasReChords</AssemblyName>
+    <RootNamespace>KulasReChords</RootNamespace>
+    <Author>Kula Vermillion</Author>
+    <Name>Kula's Re-Chords</Name>
+    <Punchline>Play and replace in-game music, with big buttons that work on a touch screen.</Punchline>
+    <Description>Browse the game's music by expansion and type, replace dungeon, boss and zone themes with songs you prefer, and import your existing Orchestrion replacements. One layout for Steam Deck and PC.</Description>
+    <Tags>music;bgm;orchestrion;steam deck</Tags>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Data\xiv_bgm_en.csv" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <Content Include="Data\xiv_bgm_metadata.csv" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <Content Include="images\icon.png" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+</Project>
