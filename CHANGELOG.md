@@ -4,6 +4,10 @@ Patch notes for Kula's Re-Chords, newest first.
 
 ## Unreleased
 
+## 0.2.1 (2026-12-13)
+
+Maintenance update.
+
 ## 0.1.8 (2026-12-13)
 
 **System**

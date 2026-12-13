@@ -3,7 +3,7 @@
     "Author": "Kula Vermillion",
     "Name": "Kula's Re-Chords",
     "InternalName": "KulasReChords",
-    "AssemblyVersion": "0.1.8.0",
+    "AssemblyVersion": "0.2.1.0",
     "Description": "Browse the game's music by expansion and type, replace dungeon, boss and zone themes with songs you prefer, and import your existing Orchestrion replacements. One layout for Steam Deck and PC.",
     "ApplicableVersion": "any",
     "Tags": [
@@ -21,11 +21,11 @@
     "AcceptsFeedback": true,
     "RepoUrl": "https://github.com/KulaVermillion/KulasReChords",
     "IconUrl": "https://raw.githubusercontent.com/KulaVermillion/KulasReChords/main/images/icon.png",
-    "Changelog": "System\n\n- The plugin icon has been changed to a record with a song replacement emblem.",
+    "Changelog": "Maintenance update.",
     "IsHide": false,
     "IsTestingExclusive": false,
     "DownloadCount": 0,
-    "LastUpdate": 1797187179,
+    "LastUpdate": 1797187643,
     "DownloadLinkInstall": "https://github.com/KulaVermillion/KulasReChords/releases/latest/download/latest.zip",
     "DownloadLinkTesting": "https://github.com/KulaVermillion/KulasReChords/releases/latest/download/latest.zip",
     "DownloadLinkUpdate": "https://github.com/KulaVermillion/KulasReChords/releases/latest/download/latest.zip"
